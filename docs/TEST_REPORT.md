@@ -1,4 +1,4 @@
-# EventSphere – Automated Test Report
+﻿# EventSphere - Automated Test Report
 
 ## 1. Introduction
 
@@ -103,4 +103,5 @@ All 22 automated test cases passed successfully.
 The testing process verified the main application services, including authentication, event management, registration, attendance and certificate issuance.
 
 The results demonstrate that the implemented functionality and tested access-control rules behave as expected under the tested conditions.
+
 

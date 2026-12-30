@@ -429,3 +429,64 @@ The application was validated using 22 automated test cases, all of which passed
 The project provided practical experience in REST API development, database modelling, authentication, authorization, automated testing, security analysis and AI-assisted software engineering.
 
 **GitHub Repository:** https://github.com/arlad29/EventSphere
+
+## 13. Practical Implementation Evidence
+
+This section presents screenshots captured during the manual testing of the EventSphere REST API using the Django REST Framework Browsable API.
+
+### 13.1 User Registration and Authentication
+
+The registration API successfully creates a new student account. The login API authenticates registered users and returns their profile information and assigned role.
+
+**Evidence:**
+- Successful student registration (HTTP 201 Created).
+- Successful student login (HTTP 200 OK).
+- Invalid login credentials rejected.
+- User profile retrieved successfully.
+- Logout completed successfully.
+
+### 13.2 Password Management
+
+The change-password endpoint is protected and requires authentication. An unauthenticated request is rejected with HTTP 403 Forbidden. The endpoint accepts POST requests rather than GET requests.
+
+### 13.3 Event Registration
+
+A student can view available registrations and register for published events. The registration service enforces event eligibility and prevents duplicate registrations.
+
+**Evidence:**
+- Student registration list retrieved successfully.
+- Registration details display the student, event and registration status.
+
+### 13.4 Attendance Management and Authorization
+
+Attendance management is restricted to organizers and administrators.
+
+**Evidence:**
+- Student access to the attendance API rejected with HTTP 403 Forbidden.
+- Administrator successfully marked a student's attendance as PRESENT (HTTP 201 Created).
+- Duplicate attendance entry rejected with HTTP 400 Bad Request.
+
+### 13.5 Certificate Issuance and Verification
+
+The certificate service allows authorized users to issue certificates only to students whose attendance is marked PRESENT.
+
+**Evidence:**
+- Administrator successfully issued a certificate.
+- Duplicate certificate issuance rejected with HTTP 400 Bad Request.
+- Public certificate verification returned `valid: true`.
+- Certificate PDF generation was manually verified.
+
+### 13.6 Development Environment and Version Control
+
+The application was developed using Visual Studio Code and Django. Git was initialized to track source-code changes, and the project was pushed to GitHub.
+
+**Evidence:**
+- Django URL configuration in Visual Studio Code.
+- Test files maintained for individual application modules.
+- Git repository initialization and project version control.
+
+### 13.7 Overall Observation
+
+Manual API testing demonstrated that the main EventSphere services operate as expected. Authentication, role-based authorization, event registration, attendance marking, certificate issuance and public certificate verification were validated through the REST API interface.
+
+Automated testing was also performed separately, with the final test suite passing 22 tests.
