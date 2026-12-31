@@ -1,52 +1,42 @@
 # EventSphere – Screenshot Evidence
 
-This folder contains screenshot evidence of the EventSphere project development, implementation, testing, and validation.
+This folder contains 22 selected screenshots demonstrating the implementation and validation of the EventSphere College Event and Participation Management System.
 
-A total of 42 screenshots have been collected.
+## 1. Project Setup
+1. `01_project_structure.png` – Project folder structure.
+2. `02_django_server.png` – Django development server running.
 
-## 1. Project Setup and Architecture
-- Project folder structure.
-- Django project configuration.
-- Application modules and URL configuration.
-- Development environment.
+## 2. Event Management and Administration
+3. `03_django_admin_dashboard.webp` – Django admin dashboard.
+4. `04_event_created_in_admin.webp` – Event created through Django admin.
+5. `05_admin_user_role_list.webp` – User roles in Django administration.
+6. `06_event_api_list_response_admin.webp` – Event API response for admin.
+7. `07_student_event_api_list.webp` – Published events visible to students.
 
-## 2. Authentication and Authorization
-- User registration.
-- User login and logout.
-- User profile.
-- Password change.
-- Role-based access control.
+## 3. Authentication and Authorization
+8. `08_user_registration_success.webp` – Successful user registration.
+9. `09_user_login_success.webp` – Successful login.
+10. `10_authenticated_user_profile.webp` – Authenticated user profile.
+11. `11_user_logout_success.webp` – Successful logout.
 
-## 3. Event Management Service
-- Event creation and listing.
-- Event details.
-- Organizer and student permissions.
+## 4. Registration Management
+12. `12_registration_api_create_form.webp` – Registration API form.
+13. `13_event_registration_success.webp` – Successful event registration.
+14. `14_duplicate_registration_rejected.webp` – Duplicate registration rejected.
 
-## 4. Registration Service
-- Student event registration.
-- Registration listing.
-- Duplicate registration and capacity validation.
+## 5. Attendance Management
+15. `15_student_attendance_access_denied.webp` – Student access restriction.
+16. `16_admin_mark_attendance_present.webp` – Attendance marked present.
+17. `17_duplicate_attendance_rejected.webp` – Duplicate attendance rejected.
 
-## 5. Attendance Service
-- Attendance marking.
-- Attendance status.
-- Permission validation.
+## 6. Certificate Management
+18. `18_certificate_issue_form.webp` – Certificate issuance form.
+19. `19_certificate_issued_successfully.webp` – Successful certificate issuance.
+20. `20_duplicate_certificate_rejected.webp` – Duplicate certificate issuance rejected.
+21. `21_public_certificate_verification_success.webp` – Successful public certificate verification.
 
-## 6. Certificate Management Service
-- Certificate issuance.
-- Certificate PDF generation.
-- Public certificate verification.
-
-## 7. Testing and Security
-- Automated Django test execution.
-- API testing using Django REST Framework.
-- Bandit security scan.
-- Dependency vulnerability audit.
-
-## 8. Git and GitHub
-- Git repository initialization.
-- Source-code commits.
-- GitHub repository and pushed project.
+## 7. Development Configuration
+22. `22_vscode_url_configuration_and_checks.webp` – URL configuration and development checks in VS Code.
 
 ## Note
-The screenshots are provided as implementation evidence for the EventSphere M.Tech assignment. They demonstrate development activities, API responses, testing results, and project validation.
+These screenshots provide practical implementation evidence for the EventSphere M.Tech assignment. They demonstrate the main application services, authentication, authorization, API operations, and validation scenarios.
