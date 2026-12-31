@@ -77,3 +77,19 @@ class AuthenticationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['username'], 'testuser')
+    def test_user_cannot_register_as_admin(self):
+        registration_data = self.user_data.copy()
+        registration_data['username'] = 'normaluser'
+        registration_data['role'] = 'ADMIN'
+
+        response = self.client.post(
+            reverse('register'),
+            registration_data,
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 201)
+
+        user = User.objects.get(username='normaluser')
+
+        self.assertEqual(user.role, 'STUDENT')

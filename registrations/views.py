@@ -1,3 +1,4 @@
+
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework import viewsets, status
@@ -7,6 +8,7 @@ from rest_framework.response import Response
 from .models import Registration
 from .serializers import RegistrationSerializer
 from events.models import Event
+from notifications.services import create_notification
 
 
 class RegistrationViewSet(viewsets.ModelViewSet):
@@ -81,6 +83,17 @@ class RegistrationViewSet(viewsets.ModelViewSet):
 
                 registration = Registration.objects.create(
                     student=request.user,
+                    event=event
+                )
+
+                create_notification(
+                    user=request.user,
+                    title='Event Registration Successful',
+                    message=(
+                        f'You have successfully registered for '
+                        f'the event: {event.title}.'
+                    ),
+                    notification_type='REGISTRATION',
                     event=event
                 )
 

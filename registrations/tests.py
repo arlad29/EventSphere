@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 from django.contrib.auth import get_user_model
 from events.models import Event
 from .models import Registration
+from notifications.models import Notification
 
 User = get_user_model()
 
@@ -136,3 +137,23 @@ class RegistrationServiceTests(TestCase):
             response.data[0]['student'],
             self.student.id
         )
+    def test_successful_registration_creates_notification(self):
+        response = self.client.post(
+            self.registration_url,
+            {'event': self.event.id},
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 201)
+
+        notification = Notification.objects.filter(
+            user=self.student,
+            notification_type='REGISTRATION'
+        ).first()
+
+        self.assertIsNotNone(notification)
+        self.assertEqual(
+            notification.title,
+            'Event Registration Successful'
+        )
+        self.assertEqual(notification.event, self.event)
